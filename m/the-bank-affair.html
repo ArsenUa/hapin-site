@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hapin</title>
+<meta name="description" content="Welcome to Hapin, your digital entertainment concierge. From a click to a seat, we make it Hapin.">
+<meta name="theme-color" content="#1C1C1C">
+<!--
+  What answers at a film's link: hapin.co/m/the-bank-affair.
+
+  A film's link opens the Hapin app where it is installed, and the App Clip
+  when its code is scanned. A link that is tapped goes to Safari first, and
+  Safari offers the App Clip only where the page carries the tag below. So a
+  film that exists has this file. A link with no film has none: it lands on
+  404.html and goes on to the home page.
+
+  This file says nothing about the film. On an iPhone or iPad it shows the
+  home page, with the App Clip's card over it. Anywhere else it goes to the
+  home page itself.
+
+  For another film, copy this file to m/<film>.html, where <film> is the end
+  of the film's link, and change only the address in this comment. The film
+  needs its App Clip experience in App Store Connect on the same link.
+-->
+<meta name="apple-itunes-app" content="app-id=6821262519, app-clip-bundle-id=co.hapin.app.Clip, app-clip-display=card">
+<!-- The home page is the one to find in a search, not this address. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://hapin.co/">
+<script>
+  // Only an iPhone or iPad can open the App Clip. Anywhere else this address
+  // goes on to the home page, as a link with no film does (see 404.html).
+  // An iPad's Safari calls itself a Mac, so it is told apart by its touch screen.
+  const opensAppClip = /iPhone|iPad|iPod/.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!opensAppClip) {
+    location.replace("/");
+  }
+</script>
+<link rel="icon" href="/assets/hapin_logo_white_letters.svg" type="image/svg+xml">
+<style>
+  /* The home page fills the screen. These rules are this file's own, so that
+     styles.css stays as it is; the colour is the home page's background. */
+  html, body { height: 100%; margin: 0; background: #1c1c1c; }
+  .home-frame { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+
+<iframe class="home-frame" title="Hapin"></iframe>
+<noscript><p><a href="/">Hapin</a></p></noscript>
+
+<script>
+  // The home page itself, shown in place: it is never copied into this file,
+  // so it can't go out of date here.
+  const frame = document.querySelector('.home-frame');
+  frame.addEventListener('load', () => {
+    // The home page's links leave this address. Without this they would open
+    // inside the frame, under the film's address. Links within the page stay.
+    try {
+      frame.contentDocument.querySelectorAll('a[href]').forEach((link) => {
+        if (!link.getAttribute('href').startsWith('#')) link.target = '_top';
+      });
+    } catch (error) {
+      // Not the home page: leave its links alone.
+    }
+  });
+  if (opensAppClip) {
+    frame.src = '/';
+  }
+</script>
+
+</body>
+</html>
