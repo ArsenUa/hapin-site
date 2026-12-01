@@ -15,15 +15,27 @@
   film that exists has this file. A link with no film has none: it lands on
   404.html and goes on to the home page.
 
-  This file says nothing about the film. On an iPhone or iPad it shows the
-  home page, with the App Clip's card over it. Anywhere else it goes to the
-  home page itself.
+  On screen this file shows nothing about the film. On an iPhone or iPad it
+  shows the home page, with the App Clip's card over it. Anywhere else it goes
+  to the home page itself.
+
+  The film's name and picture are in the four preview lines below, and only
+  there. Messages and other apps read them to draw the link's preview, and
+  Messages offers the App Clip from a preview only when the page names a
+  picture.
 
   For another film, copy this file to m/<film>.html, where <film> is the end
-  of the film's link, and change only the address in this comment. The film
-  needs its App Clip experience in App Store Connect on the same link.
+  of the film's link. Change the address in this comment and the three
+  preview lines that name the film, and add the film's picture as
+  assets/films/<film>.jpg. The film needs its App Clip experience in App
+  Store Connect on the same link.
 -->
 <meta name="apple-itunes-app" content="app-id=6821262519, app-clip-bundle-id=co.hapin.app.Clip, app-clip-display=card">
+<!-- The link's preview. The picture is the one on the film's App Clip card. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hapin.co/m/the-bank-affair">
+<meta property="og:title" content="The Bank Affair">
+<meta property="og:image" content="https://hapin.co/assets/films/the-bank-affair.jpg">
 <!-- The home page is the one to find in a search, not this address. -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://hapin.co/">

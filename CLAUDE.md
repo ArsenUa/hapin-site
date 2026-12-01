@@ -9,7 +9,7 @@ index.html      Home: self-contained marketing page (own inline CSS, fonts and i
 privacy.html    Privacy Policy: .doc layout with a <details> accordion
 contact.html    Contact Us: .doc layout with .contact-list (inline SVG icons)
 styles.css      The only stylesheet; shared by every page
-assets/         Logos and icons (SVG only)
+assets/         Logos and icons (SVG); assets/films/ holds each film's preview picture (JPEG)
 CNAME           GitHub Pages custom domain — don't edit
 ```
 
@@ -49,6 +49,7 @@ Title convention: `Page Name — Hapin` (em dash). The home page is simply `Hapi
 | `hapin_logo_white_letters.svg` | Favicon (every page) |
 | `hapin_icon.svg` | Gradient brand mark in the home hero |
 | `icon-mail-open.svg`, `icon-phone.svg`, `icon-location-marker.svg` | Source for the contact icons. `contact.html` inlines these SVGs (with `stroke="currentColor"`) so they pick up `--text-muted`; the files themselves aren't referenced. |
+| `films/<film>.jpg` | The picture a film's link shows in a preview (Messages and other apps). Named by the `og:image` line of `m/<film>.html`; the same picture as on the film's App Clip card, 3:2. |
 
 Keep new assets as SVG where possible, named in lowercase with hyphens or underscores like the existing files.
 
